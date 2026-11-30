@@ -17,8 +17,11 @@ import { useI18n } from '../i18n';
 import { Spacing, Radius } from '../theme/spacing';
 import { FadeRiseView } from '../components/common/FadeRiseView';
 import { ModuleCategory } from '../types';
-import { useLifeProfileStore, useHabitStore } from '../store';
-import { CANONICAL_LIFE_STAGES } from '../data/lifeSpacesCatalog';
+import { useLifeProfileStore, useHabitStore, useTaskStore } from '../store';
+import {
+  CANONICAL_LIFE_STAGES,
+  getLifeSpaceByKey,
+} from '../data/lifeSpacesCatalog';
 
 interface OnboardingScreenProps {
   userName?: string;
@@ -76,15 +79,18 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
   const { language } = useI18n();
   const saveOnboarding = useLifeProfileStore((s) => s.saveOnboarding);
   const { addHabit, addGoal } = useHabitStore();
+  const createTask = useTaskStore((s) => s.createTask);
 
   const [step, setStep] = useState(1); // 1..6 (6 = approval summary)
   const [lifeStage, setLifeStage] = useState('');
   const [focusAreas, setFocusAreas] = useState<ModuleCategory[]>([]);
+  const [previewSpaceKey, setPreviewSpaceKey] = useState<string>('career');
   const [primaryGoal, setPrimaryGoal] = useState('');
   const [customGoalText, setCustomGoalText] = useState('');
   const [peakTime, setPeakTime] = useState('');
   const [mentorStyle, setMentorStyle] = useState('');
   const [includeStarterPlan, setIncludeStarterPlan] = useState(true);
+  const [includeStarterTask, setIncludeStarterTask] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -171,6 +177,25 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
           ...starterSuggestions.habits.map((h) => addHabit(h)),
           addGoal(starterSuggestions.goal),
         ]);
+      }
+
+      if (includeStarterTask) {
+        const dueTime =
+          peakTime === 'morning'
+            ? '10:00'
+            : peakTime === 'afternoon'
+            ? '14:30'
+            : '19:30';
+        await createTask({
+          title:
+            language === 'tr'
+              ? `İlk odak adımı: ${primaryGoal || 'Haftalık planımı netleştir'}`
+              : `First focus step: ${primaryGoal || 'Clarify my weekly plan'}`,
+          category: focusAreas[0] || 'personal',
+          priority: 'medium',
+          dueDate: new Date().toISOString().split('T')[0],
+          dueTime,
+        });
       }
 
       setIsSaving(false);
@@ -329,7 +354,10 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                   return (
                     <Pressable
                       key={area.key}
-                      onPress={() => toggleArea(area.key)}
+                      onPress={() => {
+                        toggleArea(area.key);
+                        setPreviewSpaceKey(area.key);
+                      }}
                       style={[
                         styles.choicePill,
                         {
@@ -350,6 +378,51 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                   );
                 })}
               </View>
+
+              {/* Inline Space Capabilities Preview Card */}
+              {(() => {
+                const spaceDef = getLifeSpaceByKey(previewSpaceKey);
+                if (!spaceDef) return null;
+                return (
+                  <View
+                    style={[
+                      styles.spacePreviewCard,
+                      {
+                        backgroundColor: colors.surface,
+                        borderColor: spaceDef.color + '66',
+                      },
+                    ]}
+                  >
+                    <View style={styles.spacePreviewHeader}>
+                      <Text style={{ fontSize: 18 }}>{spaceDef.emoji}</Text>
+                      <View style={{ flex: 1 }}>
+                        <Text style={[styles.spacePreviewTitle, { color: colors.textPrimary }]}>
+                          {language === 'tr' ? spaceDef.trName : spaceDef.enName}
+                        </Text>
+                        <Text style={[styles.spacePreviewSub, { color: colors.textSecondary }]}>
+                          {language === 'tr' ? spaceDef.trTagline : spaceDef.enTagline}
+                        </Text>
+                      </View>
+                    </View>
+                    <Text style={[styles.spacePreviewLabel, { color: spaceDef.color }]}>
+                      {language === 'tr'
+                        ? 'Bu alanla neler yapabilirsin?'
+                        : 'What can you do in this space?'}
+                    </Text>
+                    {(language === 'tr' ? spaceDef.trCapabilities : spaceDef.enCapabilities).map(
+                      (cap, i) => (
+                        <View key={i} style={styles.spacePreviewBullet}>
+                          <Check size={12} color={spaceDef.color} />
+                          <Text style={[styles.spacePreviewBulletText, { color: colors.textSecondary }]}>
+                            {cap}
+                          </Text>
+                        </View>
+                      )
+                    )}
+                  </View>
+                );
+              })()}
+
               <Pressable
                 disabled={focusAreas.length === 0}
                 onPress={() => setStep(3)}
@@ -541,6 +614,32 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                     </Text>
                     <Text style={styles.starterToggleSub}>
                       {starterSuggestions.habits.map((h) => h.title).join(' • ')}
+                    </Text>
+                  </View>
+                </Pressable>
+
+                <Pressable
+                  onPress={() => setIncludeStarterTask((prev) => !prev)}
+                  style={styles.starterToggleRow}
+                >
+                  <View
+                    style={[
+                      styles.checkbox,
+                      includeStarterTask && { backgroundColor: '#14173A', borderColor: '#14173A' },
+                    ]}
+                  >
+                    {includeStarterTask && <Check size={14} color="#FFFFFF" strokeWidth={3} />}
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.starterToggleTitle}>
+                      {language === 'tr'
+                        ? 'Bugüne 1 başlangıç odak görevi ekle (isteğe bağlı)'
+                        : 'Add 1 starter focus task for today (optional)'}
+                    </Text>
+                    <Text style={styles.starterToggleSub}>
+                      {language === 'tr'
+                        ? `İlk odak adımı: ${primaryGoal || 'Haftalık planımı netleştir'}`
+                        : `First focus step: ${primaryGoal || 'Clarify my weekly plan'}`}
                     </Text>
                   </View>
                 </Pressable>
@@ -793,5 +892,37 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 15,
     fontWeight: '700',
+  },
+  spacePreviewCard: {
+    padding: 14,
+    borderRadius: 16,
+    borderWidth: 1,
+    gap: 6,
+  },
+  spacePreviewHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  spacePreviewTitle: {
+    fontSize: 14,
+    fontWeight: '700',
+  },
+  spacePreviewSub: {
+    fontSize: 12,
+  },
+  spacePreviewLabel: {
+    fontSize: 12,
+    fontWeight: '700',
+    marginTop: 4,
+  },
+  spacePreviewBullet: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  spacePreviewBulletText: {
+    fontSize: 12,
+    flex: 1,
   },
 });

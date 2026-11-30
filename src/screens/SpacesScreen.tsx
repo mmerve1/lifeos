@@ -490,7 +490,7 @@ export const SpacesScreen: React.FC<SpacesScreenProps> = ({
         </ScrollView>
 
         {!isWideScreen && (
-          <BottomNavigation activeTab="home" onTabChange={handleNavTab} />
+          <BottomNavigation activeTab="spaces" onTabChange={handleNavTab} />
         )}
       </View>
     </View>

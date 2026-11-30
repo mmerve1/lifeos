@@ -365,12 +365,15 @@ export const HabitsGoalsScreen: React.FC<HabitsGoalsScreenProps> = ({
 
         {!isWideScreen && (
           <BottomNavigation
-            activeTab="home"
+            activeTab="habits"
             onQuickAdd={() => setNewHabitOpen(true)}
             onTabChange={(tab) => {
               if (tab === 'home') onNavigateToHome();
+              else if (tab === 'spaces' && onNavigateToSpaces) onNavigateToSpaces();
               else if (tab === 'tasks') onNavigateToTasks();
               else if (tab === 'calendar') onNavigateToCalendar();
+              else if (tab === 'ai' && onNavigateToMentor) onNavigateToMentor();
+              else if (tab === 'profile' && onNavigateToProfile) onNavigateToProfile();
             }}
           />
         )}
