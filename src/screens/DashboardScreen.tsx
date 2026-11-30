@@ -244,13 +244,13 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       .map((m) =>
         focusSet.has(m.category)
           ? {
-              ...m,
-              badge: m.badge
-                ? `${language === 'tr' ? 'Öncelikli' : 'Focus'} · ${m.badge}`
-                : language === 'tr'
+            ...m,
+            badge: m.badge
+              ? `${language === 'tr' ? 'Öncelikli' : 'Focus'} · ${m.badge}`
+              : language === 'tr'
                 ? 'Öncelikli'
                 : 'Focus',
-            }
+          }
           : m
       );
     const others = base.filter((m) => !focusSet.has(m.category) && m.category !== 'ai');
@@ -534,8 +534,8 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   profile.peakTime === 'morning'
                     ? '10:00'
                     : profile.peakTime === 'afternoon'
-                    ? '14:30'
-                    : '19:30';
+                      ? '14:30'
+                      : '19:30';
                 await createTask({
                   title:
                     language === 'tr'
@@ -585,8 +585,8 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                           ? 'Sadece seçtiklerim'
                           : 'Focus only'
                         : language === 'tr'
-                        ? `Diğer alanlar (+${otherModules.length})`
-                        : `Other spaces (+${otherModules.length})`}
+                          ? `Diğer alanlar (+${otherModules.length})`
+                          : `Other spaces (+${otherModules.length})`}
                     </Text>
                   </Pressable>
                 )}
@@ -625,10 +625,10 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             onQuickAdd={handleQuickAdd}
             onTabChange={(tab) => {
               if (tab === 'spaces' && onNavigateToSpaces) {
-              onNavigateToSpaces();
-              return;
-            }
-            if (tab === 'tasks' && onNavigateToTasks) {
+                onNavigateToSpaces();
+                return;
+              }
+              if (tab === 'tasks' && onNavigateToTasks) {
                 onNavigateToTasks();
                 return;
               }

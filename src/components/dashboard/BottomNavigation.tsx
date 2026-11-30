@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, Pressable, Animated, Easing, Platform } from 'react-native';
-import { Home, Calendar, CheckSquare, Plus, User } from 'lucide-react-native';
+import { Home, Layers, Calendar, Sparkles, Plus, User } from 'lucide-react-native';
 import { useTheme } from '../../theme/ThemeContext';
 import { useI18n } from '../../i18n';
 import { Typography } from '../../theme/typography';
@@ -85,8 +85,8 @@ export const BottomNavigation: React.FC<BottomNavigationProps> = ({
           },
         ]}
       >
-        {renderTab('home', t('navHome'), (c) => <Home size={19} color={c} />)}
-        {renderTab('tasks', t('navTasks'), (c) => <CheckSquare size={19} color={c} />)}
+        {renderTab('home', t('navHome'), (c) => <Home size={18} color={c} />)}
+        {renderTab('spaces', t('navSpaces'), (c) => <Layers size={18} color={c} />)}
 
         {/* Center breathing + Quick Capture button */}
         <Animated.View style={{ transform: [{ scale: breatheAnim }] }}>
@@ -101,12 +101,13 @@ export const BottomNavigation: React.FC<BottomNavigationProps> = ({
             ]}
             accessibilityLabel="Quick add task"
           >
-            <Plus size={26} color={colors.primaryText} strokeWidth={2.5} />
+            <Plus size={24} color={colors.primaryText} strokeWidth={2.5} />
           </Pressable>
         </Animated.View>
 
-        {renderTab('calendar', t('navCalendar'), (c) => <Calendar size={19} color={c} />)}
-        {renderTab('profile', t('navProfile'), (c) => <User size={19} color={c} />)}
+        {renderTab('calendar', t('navCalendar'), (c) => <Calendar size={18} color={c} />)}
+        {renderTab('ai', t('navAI'), (c) => <Sparkles size={18} color={c} />)}
+        {renderTab('profile', t('navProfile'), (c) => <User size={18} color={c} />)}
       </View>
     </View>
   );
@@ -135,16 +136,16 @@ const styles = StyleSheet.create({
   tabButton: {
     alignItems: 'center',
     justifyContent: 'center',
-    minWidth: 52,
+    minWidth: 42,
     gap: 2,
   },
   tabLabel: {
     fontSize: 10,
   },
   centerFab: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
+    width: 46,
+    height: 46,
+    borderRadius: 23,
     alignItems: 'center',
     justifyContent: 'center',
     shadowColor: '#8FA2FF',
