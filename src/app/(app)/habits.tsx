@@ -12,6 +12,7 @@ export default function HabitsRoute() {
     <HabitsGoalsScreen
       userName={user?.name || 'Merve'}
       onNavigateToHome={() => router.replace('/(app)')}
+      onNavigateToSpaces={() => router.replace('/(app)/spaces')}
       onNavigateToTasks={() => router.replace('/(app)/tasks')}
       onNavigateToCalendar={() => router.replace('/(app)/calendar')}
       onNavigateToMentor={() => router.replace('/(app)/mentor')}

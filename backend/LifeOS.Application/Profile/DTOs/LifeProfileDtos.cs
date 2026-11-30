@@ -9,6 +9,7 @@ public record LifeProfileDto(
     string PrimaryGoal,
     string PeakTime,
     string MentorStyle,
+    IReadOnlyDictionary<string, List<string>> EnabledTools,
     bool OnboardingCompleted,
     DateTime UpdatedAt
 );
@@ -16,7 +17,12 @@ public record LifeProfileDto(
 public record SaveOnboardingRequest(
     [Required, MinLength(1), MaxLength(120)] string LifeStage,
     [Required] IReadOnlyList<string> FocusAreas,
-    [Required, MinLength(1), MaxLength(500)] string PrimaryGoal,
+    [MaxLength(500)] string PrimaryGoal = "",
     [MaxLength(40)] string PeakTime = "morning",
     [MaxLength(40)] string MentorStyle = "supportive"
+);
+
+public record UpdateSpacesRequest(
+    [Required] IReadOnlyList<string> FocusAreas,
+    Dictionary<string, List<string>>? EnabledTools = null
 );

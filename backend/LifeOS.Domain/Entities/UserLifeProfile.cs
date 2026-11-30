@@ -10,5 +10,6 @@ public class UserLifeProfile : BaseEntity
     public string PrimaryGoal { get; set; } = string.Empty;
     public string PeakTime { get; set; } = "morning";          // "morning" | "afternoon" | "evening"
     public string MentorStyle { get; set; } = "supportive";    // "supportive" | "direct" | "concise"
+    public string EnabledToolsJson { get; set; } = "{}";       // JSON map: spaceKey -> list of enabled progressive tool keys
     public bool OnboardingCompleted { get; set; } = false;
 }

@@ -12,6 +12,7 @@ export default function CalendarRoute() {
     <CalendarScreen
       userName={user?.name || 'Merve'}
       onNavigateToHome={() => router.replace('/(app)')}
+      onNavigateToSpaces={() => router.replace('/(app)/spaces')}
       onNavigateToTasks={() => router.replace('/(app)/tasks')}
       onNavigateToHabits={() => router.replace('/(app)/habits')}
       onNavigateToMentor={() => router.replace('/(app)/mentor')}

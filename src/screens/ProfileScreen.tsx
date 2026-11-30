@@ -44,9 +44,11 @@ import { useHabitStore } from '../store/useHabitStore';
 import { mentorApi } from '../api/mentorApi';
 import { MentorPermissions } from '../types/mentor';
 import { ModuleCategory, NavTabType } from '../types';
+import { CANONICAL_LIFE_STAGES } from '../data/lifeSpacesCatalog';
 
 interface ProfileScreenProps {
   onNavigateToHome: () => void;
+  onNavigateToSpaces?: () => void;
   onNavigateToTasks: () => void;
   onNavigateToCalendar: () => void;
   onNavigateToHabits: () => void;
@@ -55,13 +57,7 @@ interface ProfileScreenProps {
   onLogout: () => void;
 }
 
-const LIFE_STAGES = [
-  { key: 'student', tr: 'Öğrenci', en: 'Student' },
-  { key: 'professional', tr: 'Çalışan', en: 'Professional' },
-  { key: 'job_seeker', tr: 'İş Arayan', en: 'Job Seeker' },
-  { key: 'entrepreneur', tr: 'Girişimci', en: 'Entrepreneur' },
-  { key: 'balanced', tr: 'Dengeli Yaşam', en: 'Balanced Life' },
-];
+const LIFE_STAGES = CANONICAL_LIFE_STAGES;
 
 const FOCUS_AREAS: { key: ModuleCategory; tr: string; en: string; color: string }[] = [
   { key: 'career', tr: 'Kariyer', en: 'Career', color: '#FFB454' },
@@ -96,6 +92,7 @@ const DEFAULT_PERMS: MentorPermissions = {
 
 export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   onNavigateToHome,
+  onNavigateToSpaces,
   onNavigateToTasks,
   onNavigateToCalendar,
   onNavigateToHabits,
@@ -253,6 +250,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
   const handleNavTab = (tab: NavTabType) => {
     if (tab === 'home') onNavigateToHome();
+    else if (tab === 'spaces' && onNavigateToSpaces) onNavigateToSpaces();
     else if (tab === 'tasks') onNavigateToTasks();
     else if (tab === 'calendar') onNavigateToCalendar();
     else if (tab === 'habits') onNavigateToHabits();
@@ -605,41 +603,42 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   })}
                 </View>
 
-                {/* Focus Areas */}
+                {/* Active Spaces Summary (Managed in dedicated Alanlarım screen) */}
                 <Text style={[Typography.captionBold, styles.fieldLabel, { color: colors.textSecondary }]}>
-                  {isTr ? 'Öncelikli Yaşam Alanları' : 'Priority Focus Areas'}
+                  {isTr ? 'Aktif Yaşam Alanların' : 'Your Active Life Spaces'}
                 </Text>
                 <View style={styles.chipWrap}>
-                  {FOCUS_AREAS.map((area) => {
-                    const active = focusAreas.includes(area.key);
-                    return (
-                      <Pressable
-                        key={area.key}
-                        onPress={() => handleToggleFocusArea(area.key)}
+                  {FOCUS_AREAS.filter((a) => focusAreas.includes(a.key)).map((area) => (
+                    <View
+                      key={area.key}
+                      style={[
+                        styles.optionChip,
+                        { backgroundColor: area.color + '26', borderColor: area.color },
+                      ]}
+                    >
+                      <Text
                         style={[
-                          styles.optionChip,
-                          {
-                            backgroundColor: active
-                              ? area.color
-                              : colors.surfaceElevated,
-                            borderColor: active ? area.color : colors.border,
-                          },
+                          Typography.captionBold,
+                          { color: colors.textPrimary, fontSize: 12 },
                         ]}
                       >
-                        <Text
-                          style={[
-                            Typography.captionBold,
-                            {
-                              color: active ? '#0E1029' : colors.textPrimary,
-                              fontSize: 12,
-                            },
-                          ]}
-                        >
-                          {isTr ? area.tr : area.en}
-                        </Text>
-                      </Pressable>
-                    );
-                  })}
+                        {isTr ? area.tr : area.en}
+                      </Text>
+                    </View>
+                  ))}
+                  {onNavigateToSpaces && (
+                    <Pressable
+                      onPress={onNavigateToSpaces}
+                      style={[
+                        styles.optionChip,
+                        { backgroundColor: colors.surfaceElevated, borderColor: colors.primary },
+                      ]}
+                    >
+                      <Text style={[Typography.captionBold, { color: colors.primary, fontSize: 12 }]}>
+                        {isTr ? 'Alanlarımı Yönet →' : 'Manage Spaces →'}
+                      </Text>
+                    </Pressable>
+                  )}
                 </View>
 
                 {/* Peak Time */}

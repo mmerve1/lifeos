@@ -27,6 +27,7 @@ import {
 interface HabitsGoalsScreenProps {
   userName?: string;
   onNavigateToHome: () => void;
+  onNavigateToSpaces?: () => void;
   onNavigateToTasks: () => void;
   onNavigateToCalendar: () => void;
   onNavigateToMentor?: () => void;
@@ -37,6 +38,7 @@ interface HabitsGoalsScreenProps {
 export const HabitsGoalsScreen: React.FC<HabitsGoalsScreenProps> = ({
   userName = 'Merve',
   onNavigateToHome,
+  onNavigateToSpaces,
   onNavigateToTasks,
   onNavigateToCalendar,
   onNavigateToMentor,
@@ -77,6 +79,7 @@ export const HabitsGoalsScreen: React.FC<HabitsGoalsScreenProps> = ({
           activeTab="habits"
           onTabChange={(tab) => {
             if (tab === 'home') onNavigateToHome();
+            else if (tab === 'spaces' && onNavigateToSpaces) onNavigateToSpaces();
             else if (tab === 'tasks') onNavigateToTasks();
             else if (tab === 'calendar') onNavigateToCalendar();
             else if (tab === 'ai' && onNavigateToMentor) onNavigateToMentor();

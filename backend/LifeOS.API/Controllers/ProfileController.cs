@@ -52,6 +52,13 @@ public class ProfileController : ControllerBase
         return Ok(ApiResponse<LifeProfileDto>.Ok(saved, "Life profile saved."));
     }
 
+    [HttpPut("spaces")]
+    public async Task<IActionResult> UpdateSpaces([FromBody] UpdateSpacesRequest request, CancellationToken ct)
+    {
+        var saved = await _service.UpdateSpacesAsync(GetUserId(), request, ct);
+        return Ok(ApiResponse<LifeProfileDto>.Ok(saved, "Life spaces updated."));
+    }
+
     [HttpPut("account")]
     public async Task<IActionResult> UpdateAccount([FromBody] UpdateAccountRequest request)
     {

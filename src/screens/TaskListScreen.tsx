@@ -31,6 +31,7 @@ interface TaskListScreenProps {
   onNavigateToCreate: () => void;
   onNavigateToEdit: (taskId: string) => void;
   onNavigateToHome?: () => void;
+  onNavigateToSpaces?: () => void;
   onNavigateToCalendar?: () => void;
   onNavigateToHabits?: () => void;
   onNavigateToMentor?: () => void;
@@ -58,6 +59,7 @@ export const TaskListScreen: React.FC<TaskListScreenProps> = ({
   onNavigateToCreate,
   onNavigateToEdit,
   onNavigateToHome,
+  onNavigateToSpaces,
   onNavigateToCalendar,
   onNavigateToHabits,
   onNavigateToMentor,
@@ -239,6 +241,8 @@ export const TaskListScreen: React.FC<TaskListScreenProps> = ({
           onTabChange={(tab) => {
             if (tab === 'home' && onNavigateToHome) {
               onNavigateToHome();
+            } else if (tab === 'spaces' && onNavigateToSpaces) {
+              onNavigateToSpaces();
             } else if (tab === 'calendar' && onNavigateToCalendar) {
               onNavigateToCalendar();
             } else if (tab === 'habits' && onNavigateToHabits) {

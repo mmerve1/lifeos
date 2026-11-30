@@ -40,6 +40,7 @@ type CalendarViewMode = 'month' | 'week' | 'day';
 interface CalendarScreenProps {
   userName?: string;
   onNavigateToHome: () => void;
+  onNavigateToSpaces?: () => void;
   onNavigateToTasks: () => void;
   onNavigateToHabits?: () => void;
   onNavigateToMentor?: () => void;
@@ -62,6 +63,7 @@ const FILTER_CATEGORIES: { key: 'all' | ModuleCategory; tr: string; en: string }
 export const CalendarScreen: React.FC<CalendarScreenProps> = ({
   userName = 'Merve',
   onNavigateToHome,
+  onNavigateToSpaces,
   onNavigateToTasks,
   onNavigateToHabits,
   onNavigateToMentor,
@@ -495,6 +497,7 @@ export const CalendarScreen: React.FC<CalendarScreenProps> = ({
           activeTab="calendar"
           onTabChange={(tab) => {
             if (tab === 'home') onNavigateToHome();
+            else if (tab === 'spaces' && onNavigateToSpaces) onNavigateToSpaces();
             else if (tab === 'tasks') onNavigateToTasks();
             else if (tab === 'habits' && onNavigateToHabits) onNavigateToHabits();
             else if (tab === 'ai' && onNavigateToMentor) onNavigateToMentor();

@@ -49,6 +49,7 @@ import { NavTabType } from '../types';
 interface AIMentorScreenProps {
   userName?: string;
   onNavigateToHome: () => void;
+  onNavigateToSpaces?: () => void;
   onNavigateToTasks: () => void;
   onNavigateToCalendar: () => void;
   onNavigateToHabits: () => void;
@@ -71,6 +72,7 @@ const DEFAULT_PERMISSIONS: MentorPermissions = {
 export const AIMentorScreen: React.FC<AIMentorScreenProps> = ({
   userName = 'Merve',
   onNavigateToHome,
+  onNavigateToSpaces,
   onNavigateToTasks,
   onNavigateToCalendar,
   onNavigateToHabits,
@@ -279,6 +281,7 @@ export const AIMentorScreen: React.FC<AIMentorScreenProps> = ({
 
   const handleNavTab = (tab: NavTabType) => {
     if (tab === 'home') onNavigateToHome();
+    else if (tab === 'spaces' && onNavigateToSpaces) onNavigateToSpaces();
     else if (tab === 'tasks') onNavigateToTasks();
     else if (tab === 'calendar') onNavigateToCalendar();
     else if (tab === 'habits') onNavigateToHabits();
