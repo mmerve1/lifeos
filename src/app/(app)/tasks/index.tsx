@@ -12,6 +12,7 @@ export default function TasksRoute() {
     <TaskListScreen
       userName={user?.name || 'Merve'}
       onNavigateToHome={() => router.replace('/(app)')}
+      onNavigateToSpaces={() => router.replace('/(app)/spaces')}
       onNavigateToCalendar={() => router.replace('/(app)/calendar')}
       onNavigateToHabits={() => router.replace('/(app)/habits')}
       onNavigateToMentor={() => router.replace('/(app)/mentor')}

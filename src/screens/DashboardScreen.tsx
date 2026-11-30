@@ -37,6 +37,8 @@ interface DashboardScreenProps {
   onLogout: () => void;
   onNavigateToTasks?: () => void;
   onNavigateToNewTask?: () => void;
+  onNavigateToSpaces?: () => void;
+  onNavigateToSpaceDetail?: (category: string) => void;
   onNavigateToCalendar?: () => void;
   onNavigateToHabits?: () => void;
   onNavigateToMentor?: () => void;
@@ -49,6 +51,8 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
   onLogout,
   onNavigateToTasks,
   onNavigateToNewTask,
+  onNavigateToSpaces,
+  onNavigateToSpaceDetail,
   onNavigateToCalendar,
   onNavigateToHabits,
   onNavigateToMentor,
@@ -260,16 +264,20 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
   );
 
   const handleModulePress = (moduleId: string) => {
+    if (moduleId === 'ai' && onNavigateToMentor) {
+      onNavigateToMentor();
+      return;
+    }
+    if (onNavigateToSpaceDetail) {
+      onNavigateToSpaceDetail(moduleId);
+      return;
+    }
     if (moduleId === 'personal' && onNavigateToTasks) {
       onNavigateToTasks();
       return;
     }
     if (moduleId === 'health' && onNavigateToHabits) {
       onNavigateToHabits();
-      return;
-    }
-    if (moduleId === 'ai' && onNavigateToMentor) {
-      onNavigateToMentor();
       return;
     }
     const mod = localizedModules.find((m) => m.id === moduleId);
@@ -309,6 +317,10 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
         <WebSidebar
           activeTab={activeTab}
           onTabChange={(tab) => {
+            if (tab === 'spaces' && onNavigateToSpaces) {
+              onNavigateToSpaces();
+              return;
+            }
             if (tab === 'tasks' && onNavigateToTasks) {
               onNavigateToTasks();
               return;
@@ -516,6 +528,25 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             <AssistantBanner
               profile={profile}
               onOpenOnboarding={onNavigateToOnboarding}
+              onApproveAction={async (approved) => {
+                if (!approved || !profile?.primaryGoal) return;
+                const dueTime =
+                  profile.peakTime === 'morning'
+                    ? '10:00'
+                    : profile.peakTime === 'afternoon'
+                    ? '14:30'
+                    : '19:30';
+                await createTask({
+                  title:
+                    language === 'tr'
+                      ? `Odak bloğu: ${profile.primaryGoal}`
+                      : `Focus block: ${profile.primaryGoal}`,
+                  category: profile.focusAreas?.[0] || 'personal',
+                  priority: 'high',
+                  dueDate: new Date().toISOString().split('T')[0],
+                  dueTime,
+                });
+              }}
             />
           </FadeRiseView>
 
@@ -560,16 +591,16 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   </Pressable>
                 )}
 
-                {onNavigateToProfile && (
+                {(onNavigateToSpaces || onNavigateToProfile) && (
                   <Pressable
-                    onPress={onNavigateToProfile}
+                    onPress={onNavigateToSpaces || onNavigateToProfile}
                     style={[
                       styles.spacesPillBtn,
                       { backgroundColor: colors.surface, borderColor: colors.primary },
                     ]}
                   >
                     <Text style={[Typography.captionBold, { color: colors.primary, fontSize: 12 }]}>
-                      {language === 'tr' ? 'Alanları düzenle' : 'Edit spaces'}
+                      {language === 'tr' ? 'Alanları yönet' : 'Manage spaces'}
                     </Text>
                   </Pressable>
                 )}
@@ -593,7 +624,11 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             activeTab={activeTab}
             onQuickAdd={handleQuickAdd}
             onTabChange={(tab) => {
-              if (tab === 'tasks' && onNavigateToTasks) {
+              if (tab === 'spaces' && onNavigateToSpaces) {
+              onNavigateToSpaces();
+              return;
+            }
+            if (tab === 'tasks' && onNavigateToTasks) {
                 onNavigateToTasks();
                 return;
               }

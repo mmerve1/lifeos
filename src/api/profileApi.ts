@@ -1,5 +1,5 @@
 import { apiRequest } from './client';
-import { LifeProfile, SaveOnboardingInput } from '../types/profile';
+import { LifeProfile, SaveOnboardingInput, UpdateSpacesInput } from '../types/profile';
 
 export interface UpdatedAccountResponse {
   id: string;
@@ -15,6 +15,13 @@ export const profileApi = {
 
   saveOnboarding(input: SaveOnboardingInput): Promise<LifeProfile> {
     return apiRequest<LifeProfile>('/profile/onboarding', {
+      method: 'PUT',
+      body: JSON.stringify(input),
+    });
+  },
+
+  updateSpaces(input: UpdateSpacesInput): Promise<LifeProfile> {
+    return apiRequest<LifeProfile>('/profile/spaces', {
       method: 'PUT',
       body: JSON.stringify(input),
     });

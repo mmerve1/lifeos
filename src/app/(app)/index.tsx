@@ -18,6 +18,10 @@ export default function DashboardRoute() {
       }}
       onNavigateToTasks={() => router.push('/(app)/tasks')}
       onNavigateToNewTask={() => router.push('/(app)/tasks/new')}
+      onNavigateToSpaces={() => router.push('/(app)/spaces')}
+      onNavigateToSpaceDetail={(category) =>
+        router.push({ pathname: '/(app)/spaces/[category]', params: { category } })
+      }
       onNavigateToCalendar={() => router.push('/(app)/calendar')}
       onNavigateToHabits={() => router.push('/(app)/habits')}
       onNavigateToMentor={() => router.push('/(app)/mentor')}

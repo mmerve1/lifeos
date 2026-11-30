@@ -80,6 +80,7 @@ export const translations = {
 
     // Navigation Tabs
     navHome: 'Home',
+    navSpaces: 'Spaces',
     navCalendar: 'Calendar',
     navTasks: 'Tasks',
     navHabits: 'Habits & Goals',
@@ -268,6 +269,7 @@ export const translations = {
 
     // Navigation Tabs
     navHome: 'Ana Sayfa',
+    navSpaces: 'Alanlarım',
     navCalendar: 'Takvim',
     navTasks: 'Görevler',
     navHabits: 'Alışkanlıklar',

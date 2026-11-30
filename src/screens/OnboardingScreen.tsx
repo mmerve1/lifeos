@@ -18,6 +18,7 @@ import { Spacing, Radius } from '../theme/spacing';
 import { FadeRiseView } from '../components/common/FadeRiseView';
 import { ModuleCategory } from '../types';
 import { useLifeProfileStore, useHabitStore } from '../store';
+import { CANONICAL_LIFE_STAGES } from '../data/lifeSpacesCatalog';
 
 interface OnboardingScreenProps {
   userName?: string;
@@ -25,13 +26,7 @@ interface OnboardingScreenProps {
   onSkip: () => void;
 }
 
-const LIFE_STAGES = [
-  { key: 'student', tr: 'Öğrenci', en: 'Student' },
-  { key: 'working', tr: 'Çalışan', en: 'Working Professional' },
-  { key: 'job_seeker', tr: 'İş Arayan', en: 'Job Seeker' },
-  { key: 'entrepreneur', tr: 'Girişimci', en: 'Entrepreneur' },
-  { key: 'freelancer', tr: 'Serbest Çalışan', en: 'Freelancer' },
-];
+const LIFE_STAGES = CANONICAL_LIFE_STAGES;
 
 const FOCUS_AREA_OPTIONS: { key: ModuleCategory; color: string; tr: string; en: string }[] = [
   { key: 'career', color: '#FFB454', tr: 'Kariyer', en: 'Career' },
