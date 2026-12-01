@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { ChevronLeft, ChevronRight, Plus, Check, Clock } from 'lucide-react-native';
 import { useTheme } from '../theme/ThemeContext';
+import { getSpaceLabel } from '../data/lifeSpacesCatalog';
 import { useI18n } from '../i18n';
 import { Spacing, Radius } from '../theme/spacing';
 import { useResponsive } from '../hooks/useResponsive';
@@ -707,7 +708,7 @@ export const CalendarScreen: React.FC<CalendarScreenProps> = ({
                         <View key={b.category} style={styles.breakdownItem}>
                           <View style={styles.breakdownHeader}>
                             <Text style={[styles.breakdownLabel, { color: colors.textSecondary }]}>
-                              {b.category.charAt(0).toUpperCase() + b.category.slice(1)}
+                              {getSpaceLabel(b.category, language)}
                             </Text>
                             <Text style={[styles.breakdownLabel, { color: colors.textPrimary }]}>
                               {b.count}

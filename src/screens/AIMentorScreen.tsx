@@ -27,6 +27,7 @@ import {
   XCircle,
 } from 'lucide-react-native';
 import { useTheme } from '../theme/ThemeContext';
+import { getSpaceLabel } from '../data/lifeSpacesCatalog';
 import { useI18n } from '../i18n';
 import { Typography } from '../theme/typography';
 import { Spacing, Radius } from '../theme/spacing';
@@ -836,7 +837,7 @@ export const AIMentorScreen: React.FC<AIMentorScreenProps> = ({
                               { color: colors.primary, fontSize: 11 },
                             ]}
                           >
-                            {msg.proposedAction.category}
+                            {getSpaceLabel(msg.proposedAction.category, language)}
                           </Text>
                         </View>
                       </View>
