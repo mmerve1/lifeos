@@ -310,3 +310,12 @@ export const LIFE_SPACES_CATALOG: LifeSpaceDefinition[] = [
 export function getLifeSpaceByKey(key: string): LifeSpaceDefinition | undefined {
   return LIFE_SPACES_CATALOG.find((s) => s.key === key);
 }
+
+export function getSpaceLabel(key: string, language: 'tr' | 'en'): string {
+  if (key === 'ai') return 'LifeOS AI';
+  const space = getLifeSpaceByKey(key);
+  if (!space) {
+    return key ? key.charAt(0).toUpperCase() + key.slice(1) : '';
+  }
+  return language === 'tr' ? space.trName : space.enName;
+}

@@ -1,11 +1,27 @@
 import React, { useEffect } from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, Platform } from 'react-native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ThemeProvider, useTheme } from '../theme/ThemeContext';
 import { I18nProvider } from '../i18n';
 import { useAuthStore } from '../store';
+
+// Filter known React 19 + react-native-svg / react-native-screens web dev warning for `collapsable`
+if (Platform.OS === 'web' && typeof console !== 'undefined') {
+  const originalConsoleError = console.error;
+  console.error = (...args: unknown[]) => {
+    const first = typeof args[0] === 'string' ? args[0] : '';
+    const joined = args.map((a) => (typeof a === 'string' ? a : '')).join(' ');
+    if (
+      (first.includes('non-boolean attribute') || joined.includes('non-boolean attribute')) &&
+      joined.includes('collapsable')
+    ) {
+      return;
+    }
+    originalConsoleError(...args);
+  };
+}
 
 function RootLayoutContent() {
   const { colors, isDark } = useTheme();

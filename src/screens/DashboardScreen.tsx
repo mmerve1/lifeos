@@ -31,6 +31,7 @@ import { useTaskStore } from '../store/useTaskStore';
 import { useLifeProfileStore } from '../store/useLifeProfileStore';
 import { useResponsive } from '../hooks/useResponsive';
 import { WebSidebar } from '../components/web/WebSidebar';
+import { getSpaceLabel } from '../data/lifeSpacesCatalog';
 
 interface DashboardScreenProps {
   userName?: string;
@@ -110,11 +111,11 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
         id: task.id,
         time: task.dueTime ?? '—',
         title: task.title,
-        module: task.category.charAt(0).toUpperCase() + task.category.slice(1),
+        module: getSpaceLabel(task.category, language),
         category: task.category,
         completed: task.status === 'completed',
       }));
-  }, [tasks]);
+  }, [tasks, language]);
 
   const taskStats = useMemo(() => getStats(), [tasks, getStats]);
   const remainingCount = Math.max(0, taskStats.total - taskStats.completed);
