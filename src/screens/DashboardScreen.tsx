@@ -22,6 +22,7 @@ import { BottomNavigation } from '../components/dashboard/BottomNavigation';
 import { LifeOrbit } from '../components/dashboard/LifeOrbit';
 import { AssistantBanner } from '../components/dashboard/AssistantBanner';
 import { FadeRiseView } from '../components/common/FadeRiseView';
+import { AmbientBackdrop } from '../components/common/AmbientBackdrop';
 import { EmptyState } from '../components/common/EmptyState';
 import { PrimaryButton } from '../components/common/PrimaryButton';
 import { SecondaryButton } from '../components/common/SecondaryButton';
@@ -351,6 +352,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       )}
 
       <View style={styles.mainContentArea}>
+        <AmbientBackdrop />
         <ScrollView
           style={styles.scrollView}
           contentContainerStyle={[styles.scrollContent, isWideScreen && styles.scrollContentWide]}

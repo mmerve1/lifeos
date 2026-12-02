@@ -1,5 +1,5 @@
-import React from 'react';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, StyleSheet, Pressable, Platform } from 'react-native';
 import { Home, Layers, Calendar, CheckSquare, Flame, Sparkles, User, LogOut, Sun, Moon, Globe } from 'lucide-react-native';
 import { useTheme } from '../../theme/ThemeContext';
 import { useI18n, TranslationKey } from '../../i18n';
@@ -29,6 +29,7 @@ export const WebSidebar: React.FC<WebSidebarProps> = ({
 }) => {
   const { colors, isDark, toggleTheme } = useTheme();
   const { t, language, toggleLanguage } = useI18n();
+  const [hoveredTab, setHoveredTab] = useState<NavTabType | null>(null);
 
   const tabs: SidebarTabItem[] = [
     {
@@ -79,17 +80,34 @@ export const WebSidebar: React.FC<WebSidebarProps> = ({
       <View style={styles.navSection}>
         {tabs.map((tab) => {
           const isActive = activeTab === tab.key;
-          const color = isActive ? colors.primaryText : colors.textSecondary;
+          const isHovered = hoveredTab === tab.key;
+          const color = isActive
+            ? colors.primaryText
+            : isHovered
+            ? colors.textPrimary
+            : colors.textSecondary;
           return (
             <Pressable
               key={tab.key}
               onPress={() => onTabChange(tab.key)}
+              onHoverIn={() => setHoveredTab(tab.key)}
+              onHoverOut={() => setHoveredTab(null)}
               style={({ pressed }) => [
                 styles.navItem,
                 isActive && {
                   backgroundColor: colors.primary,
                 },
-                pressed && { opacity: 0.85 },
+                !isActive && isHovered && {
+                  backgroundColor: colors.surfaceElevated,
+                },
+                Platform.OS === 'web' && isActive
+                  ? ({
+                      boxShadow: isDark
+                        ? '0 6px 20px -4px rgba(143, 162, 255, 0.45)'
+                        : '0 6px 16px -4px rgba(99, 102, 241, 0.35)',
+                    } as any)
+                  : null,
+                pressed && { opacity: 0.88, transform: [{ scale: 0.985 }] },
               ]}
             >
               <View style={styles.navItemIcon}>{tab.renderIcon(color)}</View>

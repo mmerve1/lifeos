@@ -25,6 +25,8 @@ import { useResponsive } from '../hooks/useResponsive';
 import { WebSidebar } from '../components/web/WebSidebar';
 import { BottomNavigation } from '../components/dashboard/BottomNavigation';
 import { FadeRiseView } from '../components/common/FadeRiseView';
+import { AmbientBackdrop } from '../components/common/AmbientBackdrop';
+import { SpaceIcon } from '../components/common/SpaceIcon';
 import {
   LIFE_SPACES_CATALOG,
   LifeSpaceDefinition,
@@ -199,7 +201,7 @@ export const SpacesScreen: React.FC<SpacesScreenProps> = ({
               },
             ]}
           >
-            <Text style={{ fontSize: 22 }}>{space.emoji}</Text>
+            <SpaceIcon category={space.key} size={22} color={space.color} />
           </View>
 
           <View style={styles.cardHeaderText}>
@@ -406,6 +408,7 @@ export const SpacesScreen: React.FC<SpacesScreenProps> = ({
       )}
 
       <View style={styles.mainArea}>
+        <AmbientBackdrop />
         <ScrollView
           style={styles.scrollView}
           contentContainerStyle={[

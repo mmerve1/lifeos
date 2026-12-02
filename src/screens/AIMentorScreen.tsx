@@ -35,6 +35,7 @@ import { useResponsive } from '../hooks/useResponsive';
 import { WebSidebar } from '../components/web/WebSidebar';
 import { BottomNavigation } from '../components/dashboard/BottomNavigation';
 import { FadeRiseView } from '../components/common/FadeRiseView';
+import { AmbientBackdrop } from '../components/common/AmbientBackdrop';
 import { MentorAvatar } from '../components/mentor/MentorAvatar';
 import { mentorApi } from '../api/mentorApi';
 import { useLifeProfileStore } from '../store/useLifeProfileStore';
@@ -987,6 +988,7 @@ export const AIMentorScreen: React.FC<AIMentorScreenProps> = ({
       )}
 
       <View style={styles.mainContent}>
+        <AmbientBackdrop accentColor="#C9A6FF" />
         {/* Mobile View Switcher (Chat vs Panel) */}
         {!isWideScreen && (
           <View
