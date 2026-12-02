@@ -27,6 +27,8 @@ import { useResponsive } from '../hooks/useResponsive';
 import { WebSidebar } from '../components/web/WebSidebar';
 import { BottomNavigation } from '../components/dashboard/BottomNavigation';
 import { FadeRiseView } from '../components/common/FadeRiseView';
+import { AmbientBackdrop } from '../components/common/AmbientBackdrop';
+import { SpaceIcon } from '../components/common/SpaceIcon';
 import { getLifeSpaceByKey, LIFE_SPACES_CATALOG } from '../data/lifeSpacesCatalog';
 import { useLifeProfileStore } from '../store/useLifeProfileStore';
 import { useTaskStore } from '../store/useTaskStore';
@@ -159,6 +161,7 @@ export const SpaceDetailScreen: React.FC<SpaceDetailScreenProps> = ({
       )}
 
       <View style={styles.mainArea}>
+        <AmbientBackdrop accentColor={space.color} />
         <ScrollView
           style={styles.scrollView}
           contentContainerStyle={[
@@ -192,7 +195,7 @@ export const SpaceDetailScreen: React.FC<SpaceDetailScreenProps> = ({
                   { backgroundColor: space.color + (isDark ? '24' : '22') },
                 ]}
               >
-                <Text style={{ fontSize: 28 }}>{space.emoji}</Text>
+                <SpaceIcon category={space.key} size={28} color={space.color} />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={[Typography.h1, { color: colors.textPrimary, fontSize: 26 }]}>

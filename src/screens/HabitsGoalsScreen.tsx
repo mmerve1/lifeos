@@ -17,6 +17,7 @@ import { BottomNavigation } from '../components/dashboard/BottomNavigation';
 import { ActivityHeatmap } from '../components/habits/ActivityHeatmap';
 import { NewHabitModal, NewGoalModal } from '../components/habits/HabitGoalModals';
 import { FadeRiseView } from '../components/common/FadeRiseView';
+import { AmbientBackdrop } from '../components/common/AmbientBackdrop';
 import {
   formatMonthYear,
   getShortWeekdays,
@@ -91,6 +92,7 @@ export const HabitsGoalsScreen: React.FC<HabitsGoalsScreenProps> = ({
       )}
 
       <View style={styles.mainArea}>
+        <AmbientBackdrop accentColor="#7BE3A1" />
         <ScrollView
           style={styles.scrollView}
           contentContainerStyle={[styles.scrollContent, isWideScreen && styles.scrollContentWide]}

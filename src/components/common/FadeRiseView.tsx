@@ -12,8 +12,8 @@ interface FadeRiseViewProps {
 export const FadeRiseView: React.FC<FadeRiseViewProps> = ({
   children,
   delay = 0,
-  duration = 550,
-  offsetY = 18,
+  duration = 340,
+  offsetY = 12,
   style,
 }) => {
   const opacity = useRef(new Animated.Value(0)).current;

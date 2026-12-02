@@ -22,6 +22,7 @@ import {
   getTomorrowDateIso,
 } from '../components/calendar/CalendarModals';
 import { FadeRiseView } from '../components/common/FadeRiseView';
+import { AmbientBackdrop } from '../components/common/AmbientBackdrop';
 import { Task } from '../types/task';
 import { ModuleCategory } from '../types';
 import {
@@ -510,6 +511,7 @@ export const CalendarScreen: React.FC<CalendarScreenProps> = ({
       )}
 
       <View style={styles.mainArea}>
+        <AmbientBackdrop accentColor="#5FD6E8" />
         <ScrollView
           style={styles.scrollView}
           contentContainerStyle={[styles.scrollContent, isWideScreen && styles.scrollContentWide]}

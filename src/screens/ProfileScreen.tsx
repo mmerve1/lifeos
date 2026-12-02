@@ -37,6 +37,7 @@ import { useResponsive } from '../hooks/useResponsive';
 import { WebSidebar } from '../components/web/WebSidebar';
 import { BottomNavigation } from '../components/dashboard/BottomNavigation';
 import { FadeRiseView } from '../components/common/FadeRiseView';
+import { AmbientBackdrop } from '../components/common/AmbientBackdrop';
 import { useAuthStore } from '../store/useAuthStore';
 import { useLifeProfileStore } from '../store/useLifeProfileStore';
 import { useTaskStore } from '../store/useTaskStore';
@@ -289,6 +290,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       )}
 
       <View style={styles.mainArea}>
+        <AmbientBackdrop />
         <ScrollView
           style={styles.scrollView}
           contentContainerStyle={[
