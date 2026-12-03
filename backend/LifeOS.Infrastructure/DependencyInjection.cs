@@ -2,6 +2,7 @@ using LifeOS.Application.Auth.Interfaces;
 using LifeOS.Application.Habits.Interfaces;
 using LifeOS.Application.Mentor.Interfaces;
 using LifeOS.Application.Profile.Interfaces;
+using LifeOS.Application.QuickCapture.Interfaces;
 using LifeOS.Application.Tasks.Interfaces;
 using LifeOS.Infrastructure.Auth;
 using LifeOS.Infrastructure.Habits;
@@ -9,6 +10,7 @@ using LifeOS.Infrastructure.Identity;
 using LifeOS.Infrastructure.Mentor;
 using LifeOS.Infrastructure.Persistence;
 using LifeOS.Infrastructure.Profile;
+using LifeOS.Infrastructure.QuickCapture;
 using LifeOS.Infrastructure.Tasks;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -50,6 +52,7 @@ public static class DependencyInjection
         services.AddScoped<ILifeProfileService, LifeProfileService>();
         services.AddSingleton<IAIProvider, SmartRuleBasedAIProvider>();
         services.AddScoped<IAIMentorService, AIMentorService>();
+        services.AddScoped<IQuickCaptureService, QuickCaptureService>();
 
         return services;
     }

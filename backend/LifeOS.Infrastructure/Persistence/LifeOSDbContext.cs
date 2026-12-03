@@ -22,6 +22,8 @@ public class LifeOSDbContext : IdentityDbContext<ApplicationUser, IdentityRole<G
     public DbSet<AiMessage> AiMessages => Set<AiMessage>();
     public DbSet<AiMemory> AiMemories => Set<AiMemory>();
     public DbSet<AiUserPreference> AiUserPreferences => Set<AiUserPreference>();
+    public DbSet<CalendarEvent> CalendarEvents => Set<CalendarEvent>();
+    public DbSet<Note> Notes => Set<Note>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -167,6 +169,46 @@ public class LifeOSDbContext : IdentityDbContext<ApplicationUser, IdentityRole<G
             entity.HasOne<ApplicationUser>()
                 .WithMany()
                 .HasForeignKey(p => p.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        builder.Entity<CalendarEvent>(entity =>
+        {
+            entity.ToTable("calendar_events");
+            entity.HasKey(e => e.Id);
+
+            entity.Property(e => e.Title).HasMaxLength(200).IsRequired();
+            entity.Property(e => e.Description).HasMaxLength(2000);
+            entity.Property(e => e.StartTime).HasMaxLength(10);
+            entity.Property(e => e.EndTime).HasMaxLength(10);
+            entity.Property(e => e.Location).HasMaxLength(200);
+            entity.Property(e => e.Category).HasMaxLength(30);
+
+            entity.HasIndex(e => e.UserId);
+            entity.HasIndex(e => new { e.UserId, e.StartDate });
+
+            entity.HasOne<ApplicationUser>()
+                .WithMany()
+                .HasForeignKey(e => e.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        builder.Entity<Note>(entity =>
+        {
+            entity.ToTable("notes");
+            entity.HasKey(n => n.Id);
+
+            entity.Property(n => n.Kind).HasConversion<string>().HasMaxLength(20).IsRequired();
+            entity.Property(n => n.Title).HasMaxLength(200).IsRequired();
+            entity.Property(n => n.Content).HasMaxLength(4000);
+            entity.Property(n => n.Category).HasMaxLength(30);
+
+            entity.HasIndex(n => n.UserId);
+            entity.HasIndex(n => new { n.UserId, n.Kind, n.IsArchived });
+
+            entity.HasOne<ApplicationUser>()
+                .WithMany()
+                .HasForeignKey(n => n.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
         });
     }
